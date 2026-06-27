@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عيد ميلاد سعيد حبيبتي ❤️</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Cairo:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- GSAP for premium animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: INTRO LOADING SCREEN                              -->
+  <!-- Customize: Change the loading text messages below            -->
+  <!-- ============================================================ -->
+  <div id="loading-screen" class="section">
+    <canvas id="stars-canvas"></canvas>
+    <div id="loading-content">
+      <div id="loading-hearts"></div>
+      <div id="loading-text-container">
+        <p id="loading-line-1" class="loading-line">هدية خاصة في انتظارك <span class="heart-emoji">❤️</span></p>
+        <p id="loading-line-2" class="loading-line">شخص واحد فقط يمكنه فتحها.</p>
+      </div>
+      <div id="loading-progress">
+        <div id="loading-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PRELOADER STORY: Cinematic intro before password             -->
+  <!-- Customize: Edit the preloader messages below                 -->
+  <!-- ============================================================ -->
+  <div id="preloader-story" class="section hidden">
+    <canvas id="preloader-stars"></canvas>
+    <div id="preloader-content">
+      <p id="preloader-line-1" class="preloader-line">"بعض الهدايا..."</p>
+      <p id="preloader-line-2" class="preloader-line hidden">"...لا تُشرى بالمال."</p>
+      <p id="preloader-line-3" class="preloader-line hidden">"إنها تُصنع..."</p>
+      <p id="preloader-line-4" class="preloader-line hidden">"...بالحب."</p>
+      <div id="preloader-glow"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FLOATING MUSIC BUTTON                                        -->
+  <!-- Customize: Replace assets/music/background.mp3 in audio tag  -->
+  <!-- ============================================================ -->
+  <div id="music-btn" class="hidden">
+    <div id="music-icon">♪</div>
+    <div id="music-equalizer">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <span id="music-now-playing" class="hidden">يُشغل الآن ❤️</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FLOATING LIVE BACKGROUND (persistent canvas)                 -->
+  <!-- ============================================================ -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: PASSWORD SCREEN                                   -->
+  <!-- Customize: Change password "love" in script.js               -->
+  <!-- ============================================================ -->
+  <div id="password-screen" class="section hidden">
+    <canvas id="password-stars"></canvas>
+    <div id="password-card" class="glass-card">
+      <div id="password-icon">🔐</div>
+      <h2 id="password-title">رسالة لك</h2>
+      <p id="password-subtitle">أدخل كلمة السر لفتح هديتك</p>
+      <div id="password-input-wrapper">
+        <input type="password" id="password-input" placeholder="أدخل كلمة السر" autocomplete="off">
+        <div id="password-glow"></div>
+      </div>
+      <div id="password-error" class="hidden">كلمة سر خاطئة ❤️</div>
+      <button id="password-btn">افتح هديتي <span class="heart-emoji">❤️</span></button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: ROMANTIC INTRO                                    -->
+  <!-- Customize: Change the intro messages below                   -->
+  <!-- ============================================================ -->
+  <div id="romantic-intro" class="section hidden">
+    <canvas id="intro-particles"></canvas>
+    <div id="intro-content">
+      <p id="intro-line-1" class="intro-line">قبل أن نحتفل بعيد ميلادك...</p>
+      <p id="intro-line-2" class="intro-line">دعينا نعيش قصتنا من جديد <span class="heart-emoji">❤️</span></p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: LOVE TIMER                                        -->
+  <!-- Customize: Change the date (October 14, 2025) in script.js       -->
+  <!-- ============================================================ -->
+  <section id="timer-section" class="section hidden">
+    <canvas id="timer-particles"></canvas>
+    <div id="timer-container">
+      <h2 id="timer-title">كم مضى علينا معاً <span class="heart-emoji">❤️</span></h2>
+      <div id="timer-grid">
+        <div class="timer-unit">
+          <div class="timer-glass">
+            <span id="timer-days" class="timer-number">256</span>
+          </div>
+          <span class="timer-label">أيام</span>
+        </div>
+        <div class="timer-unit">
+          <div class="timer-glass">
+            <span id="timer-hours" class="timer-number">6144</span>
+          </div>
+          <span class="timer-label">ساعات</span>
+        </div>
+        <div class="timer-unit">
+          <div class="timer-glass">
+            <span id="timer-minutes" class="timer-number">368640</span>
+          </div>
+          <span class="timer-label">دقائق</span>
+        </div>
+        <div class="timer-unit">
+          <div class="timer-glass">
+            <span id="timer-seconds" class="timer-number">00</span>
+          </div>
+          <span class="timer-label">ثواني</span>
+        </div>
+      </div>
+      <p id="timer-since">منذ 14 اكتوبر 2025</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: CINEMATIC PHOTO STORY (Apple Keynote-inspired)   -->
+  <!-- Images auto-loaded from assets/images/ (photo-01 ... 21)    -->
+  <!-- Customize: Edit captions and image filenames in script.js   -->
+  <!-- ============================================================ -->
+  <section id="photo-story" class="section hidden">
+    <div id="photo-blur-bg"></div>
+    <div id="photo-dynamic-gradient"></div>
+    <div id="photo-stage">
+      <div id="photo-frame">
+        <img id="photo-image" src="" alt="ذكرانا">
+        <div id="photo-kb-layer">
+          <img id="photo-kb-img" src="" alt="" aria-hidden="true">
+        </div>
+        <div id="photo-gradient-overlay"></div>
+        <div id="photo-ambient-glow"></div>
+      </div>
+      <div id="photo-caption-wrap">
+        <div id="photo-caption-glass">
+          <p id="photo-caption-text"></p>
+          <div id="photo-memory-date"></div>
+        </div>
+      </div>
+      <canvas id="photo-particles-canvas"></canvas>
+    </div>
+    <div id="photo-progress-bar">
+      <div id="photo-progress-fill"></div>
+    </div>
+    <canvas id="photo-film-grain" aria-hidden="true"></canvas>
+    <div id="photo-counter-badge">
+      <span id="photo-current-index">1</span>
+      <span id="photo-counter-sep">/</span>
+      <span id="photo-total">21</span>
+    </div>
+    <div id="photo-ending" class="hidden">
+      <div id="photo-ending-content">
+        <p id="photo-ending-line-1" class="photo-ending-line">كل صورة تحكي قصتنا...</p>
+        <p id="photo-ending-line-2" class="photo-ending-line hidden">وقصتنا لم تبدأ بعد <span class="heart-emoji">❤️</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CINEMATIC VIDEO STORY                                        -->
+  <!-- Customize: Replace assets/videos/love-story.mp4              -->
+  <!-- ============================================================ -->
+  <section id="video-story" class="section hidden">
+    <div id="video-story-container">
+      <div id="video-wrapper">
+        <video id="video-element" muted playsinline preload="auto" controls></video>
+        <div id="video-vignette"></div>
+        <div id="video-intro-text">
+          <p id="video-intro-line">كل ذكرى معاك بتعيش جوايا للأبد <span class="heart-emoji">❤️</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6: REASONS WHY I LOVE YOU                            -->
+  <!-- Customize: Edit the REASONS array in script.js               -->
+  <!-- ============================================================ -->
+  <section id="reasons-section" class="section hidden">
+    <canvas id="reasons-particles" aria-hidden="true"></canvas>
+    <div id="reasons-content">
+      <h2 id="reasons-title">أسباب حبي لك <span class="heart-emoji">❤️</span></h2>
+      <p id="reasons-subtitle">كل يوم أجد سبباً جديداً لأحبك أكثر...</p>
+      <div id="reasons-timeline">
+        <div class="reasons-line"></div>
+        <div id="reasons-cards"></div>
+      </div>
+      <div id="reasons-ending" class="hidden">
+        <p id="reasons-ending-text">شكراً لوجودك في حياتي <span class="heart-emoji">❤️</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 7: LOVE LETTER                                       -->
+  <!-- Customize: Edit the love letter text below                   -->
+  <!-- ============================================================ -->
+  <section id="love-letter" class="section hidden">
+    <canvas id="letter-particles"></canvas>
+    <div id="letter-paper-texture"></div>
+    <div id="letter-container">
+      <div id="letter-card">
+        <div id="letter-card-shine"></div>
+        <h2 id="letter-title">حبيبتي الغالية،</h2>
+        <div id="letter-typewriter-cursor"></div>
+        <div id="letter-text"></div>
+        <!-- ============================================================ -->
+        <!-- EDIT YOUR LOVE LETTER BELOW - Each <p> is a paragraph       -->
+        <!-- ============================================================ -->
+        <div id="letter-source" class="hidden">
+          <p>منذ اللحظة التي دخلتِ فيها حياتي، تغير كل شيء. أصبح العالم أكثر إشراقاً ودفئاً وجمالاً مما كنت أتخيل يوماً.</p>
+          <p>كل يوم معك يشبه هدية لم أكن أعرف أنني أستحقها. ابتسامتك تنير أيامي المظلمة، ضحكتك هي أعذب لحن، وحبك أصبح إيقاع قلبي ذاته.</p>
+          <p>أتذكر الطريقة التي تنظرين بها إليّ، وكأنني الشخص الوحيد في الكون. وفي تلك اللحظات، أعرف بالضبط كيف يبدو الأبد.</p>
+          <p>أنتِ مغامرتي الأعظم، ملاذي الآمن، أجمل حلم تحقق.</p>
+          <p>عيد ميلاد سعيد يا حبيبتي. شكراً لأنكِ أنتِ. شكراً لأنكِ اخترتني. شكراً على كل لحظة شاركناها.</p>
+          <p>أحبك أكثر مما تستطيع الكلمات التعبير عنه.</p>
+          <p class="letter-signature">لكِ إلى الأبد ودائماً،</p>
+          <p class="letter-signature-name">[اسمك] <span class="heart-emoji">❤️</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 8: MEMORIES TIMELINE                                 -->
+  <!-- Customize: Edit each memory card's icon, title, and text     -->
+  <!-- ============================================================ -->
+  <section id="memories" class="section hidden">
+    <h2 id="memories-title">ذكرياتنا الجميلة <span class="heart-emoji">❤️</span></h2>
+    <div id="timeline">
+      <div class="timeline-line"></div>
+      <div id="timeline-cards">
+        <!-- Memory 1 -->
+        <div class="memory-card glass-card">
+          <div class="memory-icon">✨</div>
+          <div class="memory-content">
+            <h3 class="memory-title">اليوم الذي التقينا</h3>
+            <p class="memory-text">في اللحظة التي التقينا فيها بأعيننا، علمت أن شيئاً سحرياً قد بدأ. توقف العالم لثانية واحدة.</p>
+          </div>
+        </div>
+        <!-- Memory 2 -->
+        <div class="memory-card glass-card">
+          <div class="memory-icon">😂</div>
+          <div class="memory-content">
+            <h3 class="memory-title">أول ضحكة لنا</h3>
+            <p class="memory-text">تلك النكتة السخيفة التي جعلتنا نضحك حتى بكينا. عرفت في تلك اللحظة أنني أريد إضحاكك للأبد.</p>
+          </div>
+        </div>
+        <!-- Memory 3 -->
+        <div class="memory-card glass-card">
+          <div class="memory-icon">📸</div>
+          <div class="memory-content">
+            <h3 class="memory-title">أول صورة لنا</h3>
+            <p class="memory-text">ابتسامتان خجولتان، لحظة مثالية محفورة في الزمن. لقد قطعنا شوطاً طويلاً منذ ذلك الحين.</p>
+          </div>
+        </div>
+        <!-- Memory 4 -->
+        <div class="memory-card glass-card">
+          <div class="memory-icon">✈️</div>
+          <div class="memory-content">
+            <h3 class="memory-title">رحلتنا المفضلة</h3>
+            <p class="memory-text">نستكشف العالم معاً، يدا بيد. كل وجهة كانت جميلة لأنكِ كنتِ هناك.</p>
+          </div>
+        </div>
+        <!-- Memory 5 -->
+        <div class="memory-card glass-card">
+          <div class="memory-icon">🌅</div>
+          <div class="memory-content">
+            <h3 class="memory-title">ذكرياتنا الجميلة</h3>
+            <p class="memory-text">كل شروق وغروب شاهدناه معاً، كل حلم شاركناه. هذه مجرد البداية.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 9: MEMORY COUNTERS                                  -->
+  <!-- Customize: Edit values, labels, and icons below             -->
+  <!-- ============================================================ -->
+  <section id="memory-counters" class="section hidden">
+    <h2 id="counters-title">رحلتنا بالأرقام <span class="heart-emoji">❤️</span></h2>
+    <div id="counters-grid">
+      <div class="counter-item glass-card">
+        <div class="counter-icon">📸</div>
+        <span class="counter-number" data-target="1247">0</span>
+        <span class="counter-label">صور معاً</span>
+      </div>
+      <div class="counter-item glass-card">
+        <div class="counter-icon">💫</div>
+        <span class="counter-number" data-target="365">0</span>
+        <span class="counter-label">ذكريات جميلة</span>
+      </div>
+      <div class="counter-item glass-card">
+        <div class="counter-icon">😂</div>
+        <span class="counter-number" data-target="9999">0</span>
+        <span class="counter-label">ضحكات شاركناها</span>
+      </div>
+      <div class="counter-item glass-card">
+        <div class="counter-icon">✨</div>
+        <span class="counter-number" data-target="2">0</span>
+        <span class="counter-label">أحلام معاً</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 10: SECRET MESSAGE                                   -->
+  <!-- Customize: Edit the secret message text below                -->
+  <!-- ============================================================ -->
+  <section id="secret-message" class="section hidden">
+    <div id="secret-trigger">
+      <div id="secret-lock">🔒</div>
+      <p id="secret-hint">اضغط على القفل...</p>
+    </div>
+    <div id="secret-modal" class="hidden">
+      <div id="secret-modal-overlay"></div>
+      <div id="secret-modal-card" class="glass-card">
+        <button id="secret-close">✕</button>
+        <div id="secret-modal-icon">💌</div>
+        <h3 id="secret-modal-title">لقد وجدت الرسالة السرية <span class="heart-emoji">❤️</span></h3>
+        <!-- ============================================================ -->
+        <!-- EDIT YOUR SECRET MESSAGE HERE                                -->
+        <!-- ============================================================ -->
+        <p id="secret-modal-text">أنتِ كل شيء بالنسبة لي. كل لحظة معك هي كنز سأحتفظ به للأبد. شكراً لأنكِ أروع شخص في حياتي. أحبك أكثر من كل النجوم في السماء.</p>
+        <p id="secret-modal-signature">لكِ للأبد ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 11: FINAL SURPRISE                                   -->
+  <!-- ============================================================ -->
+  <section id="final-surprise" class="section hidden">
+    <canvas id="fireworks-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+    <canvas id="shooting-stars-canvas"></canvas>
+    <div id="final-content">
+      <div id="final-sequence">
+        <p id="final-line-1" class="final-line">شيء أخير...</p>
+        <p id="final-line-2" class="final-line hidden">هل يمكنني أن أحبك للأبد؟ <span class="heart-emoji">❤️</span></p>
+      </div>
+      <div id="final-heart-container" class="hidden">
+        <div id="final-heart">❤️</div>
+      </div>
+      <div id="final-message" class="hidden">
+        <h1 id="final-birthday-message">عيد ميلاد سعيد حبيبتي <span class="heart-emoji">❤️</span></h1>
+        <button id="replay-btn" class="glass-card">عش السحر من جديد ✨</button>
+      </div>
+      <div id="final-extended" class="hidden">
+        <div id="extended-dark-overlay"></div>
+        <p id="extended-line-1" class="final-line">"عندي سؤال واحد فقط..."</p>
+        <p id="extended-line-2" class="final-line hidden">"هل ستستمرين في صنع الذكريات معي للأبد؟ <span class="heart-emoji">❤️</span>"</p>
+        <div id="extended-heart-container" class="hidden">
+          <div id="extended-heart">❤️</div>
+        </div>
+        <div id="extended-final" class="hidden">
+          <h1 id="extended-birthday">عيد ميلاد سعيد، حبيبتي.</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- BACKGROUND MUSIC                                             -->
+  <!-- Customize: Replace with your own music file                  -->
+  <!-- Supported: MP3, WAV, OGG                                    -->
+  <!-- ============================================================ -->
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="assets/music/11._Bayen_Habeit.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -473,7 +473,7 @@ function onCorrectPassword() {
       musicStarted = true;
       musicBtn.classList.add('playing');
       nowPlayingLabel.classList.remove('hidden');
-      gsap.to(bgMusic, { volume: 1, duration: 2, ease: 'power2.out' });
+      gsap.to(bgMusic, { volume: 0.7, duration: 2, ease: 'power2.out' });
       console.log('[Music] Playback started, fading volume in');
     }).catch((err) => {
       console.warn('[Music] Autoplay blocked on password submit:', err.message);
@@ -1307,20 +1307,21 @@ function initVideoStory() {
     console.log('Video started');
     video.muted = false;
     video.volume = 1;
+    console.log('Video audio at 100%');
 
-    // Lower background music to 20% over 1s
+    // Lower background music from 70% to 15% over 0.8s
     if (bgMusic && musicStarted && !bgMusic.paused) {
-      originalVolume = bgMusic.volume || 1;
-      gsap.to(bgMusic, { volume: 0.2, duration: 1, ease: 'power2.out' });
-      console.log('Music volume reduced');
+      originalVolume = bgMusic.volume || 0.7;
+      gsap.to(bgMusic, { volume: 0.15, duration: 0.8, ease: 'power2.out' });
+      console.log('Background music lowered');
       videoVolumeReduced = true;
     }
   }
 
   function restoreMusic(desc) {
     if (videoVolumeReduced && bgMusic) {
-      gsap.to(bgMusic, { volume: originalVolume || 1, duration: 1.5, ease: 'power2.out' });
-      console.log('Music volume restored');
+      gsap.to(bgMusic, { volume: 0.7, duration: 1.5, ease: 'power2.out' });
+      console.log('Background music restored');
       videoVolumeReduced = false;
     }
   }
@@ -1341,9 +1342,8 @@ function initVideoStory() {
   // Handle user resuming after pause — re-lower music
   video.addEventListener('play', () => {
     if (bgMusic && musicStarted && !bgMusic.paused && videoVolumeReduced === false && video.currentTime > 0) {
-      originalVolume = bgMusic.volume || 1;
-      gsap.to(bgMusic, { volume: 0.2, duration: 1, ease: 'power2.out' });
-      console.log('Music volume reduced');
+      gsap.to(bgMusic, { volume: 0.15, duration: 0.8, ease: 'power2.out' });
+      console.log('Background music lowered');
       videoVolumeReduced = true;
     }
   });
@@ -1401,7 +1401,7 @@ function revealLoveLetter() {
 
   // Lower music volume
   if (musicStarted && !bgMusic.paused) {
-    originalVolume = 1;
+    originalVolume = 0.7;
     gsap.to(bgMusic, { volume: 0.3, duration: 2, ease: 'power2.out' });
   }
 

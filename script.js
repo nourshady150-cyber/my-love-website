@@ -1264,6 +1264,35 @@ function initVideoStory() {
 
   const videoPath = 'assets/videos/love-story.mp4';
 
+  // Web Audio API boost for video loudness
+  let videoAudioCtx = null;
+  let videoGainNode = null;
+  let videoBoostSetup = false;
+
+  function setupVideoBoost(el) {
+    if (videoBoostSetup) return;
+    videoBoostSetup = true;
+    try {
+      videoAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      videoGainNode = videoAudioCtx.createGain();
+      videoGainNode.gain.value = 2.0;
+      const src = videoAudioCtx.createMediaElementSource(el);
+      src.connect(videoGainNode);
+      videoGainNode.connect(videoAudioCtx.destination);
+    } catch (e) {
+      console.warn('Web Audio boost unavailable:', e.message);
+      videoAudioCtx = null;
+      videoGainNode = null;
+    }
+  }
+
+  // Prepare video for max volume playback (call before AND after play())
+  function prepareVideo() {
+    video.muted = false;
+    video.defaultMuted = false;
+    video.volume = 1;
+  }
+
   // Lazy load video source when section approaches viewport
   const loadObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -1284,13 +1313,23 @@ function initVideoStory() {
 
   async function tryPlayVideo() {
     console.log('Video play requested');
+    prepareVideo();
+    setupVideoBoost(video);
     try {
+      if (videoAudioCtx && videoAudioCtx.state === 'suspended') {
+        await videoAudioCtx.resume();
+      }
       await video.play();
+      prepareVideo();
       onVideoPlayStart();
     } catch (err) {
       console.error('Video autoplay failed:', err);
       const retryOnce = () => {
-        video.play().then(onVideoPlayStart).catch(retryErr => {
+        prepareVideo();
+        video.play().then(() => {
+          prepareVideo();
+          onVideoPlayStart();
+        }).catch(retryErr => {
           console.error('Video retry failed:', retryErr);
         });
         document.removeEventListener('click', retryOnce);
@@ -1305,23 +1344,21 @@ function initVideoStory() {
 
   function onVideoPlayStart() {
     console.log('Video started');
-    video.muted = false;
-    video.volume = 1;
-    console.log('Video audio at 100%');
+    console.log('Video volume: 1');
+    console.log('Video muted: false');
 
-    // Lower background music from 70% to 15% over 0.8s
+    // Lower background music from 0.7 to 0.08 over 0.5s
     if (bgMusic && musicStarted && !bgMusic.paused) {
-      originalVolume = bgMusic.volume || 0.7;
-      gsap.to(bgMusic, { volume: 0.15, duration: 0.8, ease: 'power2.out' });
-      console.log('Background music lowered');
+      gsap.to(bgMusic, { volume: 0.08, duration: 0.5, ease: 'power2.out' });
+      console.log('Background music: 0.08');
       videoVolumeReduced = true;
     }
   }
 
-  function restoreMusic(desc) {
+  function restoreMusic() {
     if (videoVolumeReduced && bgMusic) {
-      gsap.to(bgMusic, { volume: 0.7, duration: 1.5, ease: 'power2.out' });
-      console.log('Background music restored');
+      gsap.to(bgMusic, { volume: 0.7, duration: 1, ease: 'power2.out' });
+      console.log('Background music restored: 0.7');
       videoVolumeReduced = false;
     }
   }
@@ -1342,8 +1379,8 @@ function initVideoStory() {
   // Handle user resuming after pause — re-lower music
   video.addEventListener('play', () => {
     if (bgMusic && musicStarted && !bgMusic.paused && videoVolumeReduced === false && video.currentTime > 0) {
-      gsap.to(bgMusic, { volume: 0.15, duration: 0.8, ease: 'power2.out' });
-      console.log('Background music lowered');
+      gsap.to(bgMusic, { volume: 0.08, duration: 0.5, ease: 'power2.out' });
+      console.log('Background music: 0.08');
       videoVolumeReduced = true;
     }
   });
